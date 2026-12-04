@@ -165,6 +165,30 @@ status_t OutputConfiguration::readFromParcel(const android::Parcel* parcel) {
         ALOGE("%s: Failed to read sensor pixel mode(s) from parcel", __FUNCTION__);
         return err;
     }
+
+    int64_t dynamicRangeProfile = 0;
+    if ((err = parcel->readInt64(&dynamicRangeProfile)) != OK) {
+        ALOGE("%s: Failed to read dynamic range profile from parcel", __FUNCTION__);
+        return err;
+    }
+
+    int64_t streamUseCase = 0;
+    if ((err = parcel->readInt64(&streamUseCase)) != OK) {
+        ALOGE("%s: Failed to read stream use case from parcel", __FUNCTION__);
+        return err;
+    }
+
+    int32_t timestampBase = 0;
+    if ((err = parcel->readInt32(&timestampBase)) != OK) {
+        ALOGE("%s: Failed to read timestamp base from parcel", __FUNCTION__);
+        return err;
+    }
+
+    int32_t mirrorMode = 0;
+    if ((err = parcel->readInt32(&mirrorMode)) != OK) {
+        ALOGE("%s: Failed to read mirror mode from parcel", __FUNCTION__);
+        return err;
+    }
     mRotation = rotation;
     mSurfaceSetID = setID;
     mSurfaceType = surfaceType;
@@ -252,6 +276,18 @@ status_t OutputConfiguration::writeToParcel(android::Parcel* parcel) const {
     if (err != OK) return err;
 
     err = parcel->writeParcelableVector(mSensorPixelModesUsed);
+    if (err != OK) return err;
+
+    err = parcel->writeInt64(0); // dynamicRangeProfile
+    if (err != OK) return err;
+
+    err = parcel->writeInt64(0); // streamUseCase
+    if (err != OK) return err;
+
+    err = parcel->writeInt32(0); // timestampBase
+    if (err != OK) return err;
+
+    err = parcel->writeInt32(0); // mirrorMode
     if (err != OK) return err;
 
     return OK;
