@@ -146,6 +146,19 @@ status_t CaptureRequest::readFromParcel(const android::Parcel* parcel) {
         mSurfaceIdxList.push_back(surfaceIdx);
     }
 
+    int32_t hasUserTag = 0;
+    if ((err = parcel->readInt32(&hasUserTag)) != OK) {
+        ALOGE("%s: Failed to read hasUserTag from parcel", __FUNCTION__);
+        return err;
+    }
+    if (hasUserTag != 0) {
+        String16 userTag;
+        if ((err = parcel->readString16(&userTag)) != OK) {
+            ALOGE("%s: Failed to read userTag from parcel", __FUNCTION__);
+            return err;
+        }
+    }
+
     return OK;
 }
 
@@ -212,6 +225,11 @@ status_t CaptureRequest::writeToParcel(android::Parcel* parcel) const {
             ALOGE("%s: Failed to write surface index to parcel", __FUNCTION__);
             return err;
         }
+    }
+
+    if ((err = parcel->writeInt32(0)) != OK) {
+        ALOGE("%s: Failed to write hasUserTag to parcel", __FUNCTION__);
+        return err;
     }
     return OK;
 }
